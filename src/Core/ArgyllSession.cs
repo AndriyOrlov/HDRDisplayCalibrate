@@ -58,7 +58,7 @@ namespace HDRDisplayCalibrate.Core
             };
             foreach (var a in new[] { $"-c{m.Instrument}", mode, "-x", "-N" }) psi.ArgumentList.Add(a);
             if (mode == "-e") { psi.ArgumentList.Add("-y"); psi.ArgumentList.Add(m.DisplayType); }
-            if (fast) { psi.ArgumentList.Add("-Y"); psi.ArgumentList.Add("A"); }
+            // SpyderX compatibility: use adaptive integration only.
             if (!string.IsNullOrWhiteSpace(m.Correction)) { psi.ArgumentList.Add("-X"); psi.ArgumentList.Add(m.Correction); }
             _p = Process.Start(psi); ChildProcesses.Track(_p);
             // prompts end without a newline, so read characters, not lines

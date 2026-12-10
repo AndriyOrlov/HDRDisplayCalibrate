@@ -37,7 +37,7 @@ namespace HDRDisplayCalibrate.Core
 
         public List<string> Args()
         {
-            var a = new List<string> { OwnWindow ? $"-dweb:{WebPort}" : $"-d{Display}", $"-c{Instrument}", "-y", DisplayType, "-Y", "p" };
+            var a = new List<string> { OwnWindow ? $"-dweb:{WebPort}" : $"-d{Display}", $"-c{Instrument}", "-y", DisplayType, "-Y", "p", "-N" };
             if (Patches == PatchMode.ArgyllFullscreen) a.AddRange(new[] { "-P", "0.5,0.5,20" });
             if (Patches == PatchMode.ArgyllWindow) a.Add("-F");
             if (VideoRange) a.Add("-E");
